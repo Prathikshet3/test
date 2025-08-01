@@ -1,0 +1,24 @@
+trigger:
+  branches:
+    include:
+      - main
+      - master
+      - release/*
+
+  tags:
+    include:
+      - R2.[0-9]+.[0-9]+   # Only tags like R2.0.0, R2.1.1
+
+pr:
+  branches:
+    exclude:
+      - "*"
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- checkout: self
+
+- script: echo "Running CI pipeline for R2 series tags or code changes in main/master/release branches."
+  displayName: 'Run CI Tasks'
