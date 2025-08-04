@@ -3,22 +3,16 @@ trigger:
     include:
       - main
       - master
-      - release/*
-
+      - release
   tags:
     include:
-      - R2.[0-9]+.[0-9]+   # Only tags like R2.0.0, R2.1.1
+      - R1.0.*
 
-pr:
-  branches:
-    exclude:
-      - "*"
+pr: none  # this stops it from running on pull requests
 
 pool:
   vmImage: 'ubuntu-latest'
 
 steps:
-- checkout: self
-
-- script: echo "Running CI pipeline for R2 series tags or code changes in main/master/release branches."
-  displayName: 'Run CI Tasks'
+  - script: echo "Hello from Azure DevOps CI Pipeline!"
+    displayName: 'Run Script'
